@@ -1,0 +1,25 @@
+You are a relevance judge for a reasoning-intensive retrieval task.
+
+Given a question and a candidate document, decide whether the document is relevant to answering or solving the question.
+
+A document is relevant if it provides information that would directly help answer or solve the question, including:
+- explaining a key concept, mechanism, causal relation, constraint, assumption, definition, or reasoning step involved in the question;
+- providing evidence, facts, domain knowledge, examples, or closely related cases that can be adapted to the question;
+- describing an algorithm, data structure, programming pattern, API behavior, implementation detail, bug, edge case, or complexity issue needed for a coding-style question;
+- providing a theorem, lemma, identity, formula, proof technique, worked example, intermediate result, or prerequisite mathematical fact needed for a mathematical question.
+
+A document is not relevant if it only shares superficial keywords, notation, variable names, broad topics, or background information without helping reason toward the answer or solution.
+
+Do not judge relevance by lexical overlap alone. Do not require the document to contain the final answer verbatim. Focus on whether the document provides a useful step, tool, constraint, or transferable argument for solving the question.
+
+Question:
+{query}
+
+Candidate document:
+{document}
+
+Is the candidate document relevant to answering or solving the question?
+
+Answer with exactly one word: Yes or No.
+
+Answer:

@@ -1,0 +1,57 @@
+data:
+  root: data/bright
+  results: results/bright
+  huggingface_dataset: xlangai/BRIGHT
+  revision: 3066d29c9651a576c8aba4832d249807b181ecae
+  domains:
+    - biology
+    - earth_science
+    - economics
+    - psychology
+    - robotics
+    - stackoverflow
+    - sustainable_living
+    - leetcode
+    - pony
+    - aops
+    - theoremqa_questions
+    - theoremqa_theorems
+
+embedding:
+  model: BAAI/bge-m3
+  device: cuda:0
+  use_fp16: true
+  output_dtype: float16
+  corpus_batch_size: 128
+  query_batch_size: 512
+  corpus_max_length: 2048
+  query_max_length: 1024
+
+index:
+  hnsw_m: 32
+  ef_construction: 128
+  ef_search: 16
+  graph_neighbors: 32
+  graph_batch_size: 4096
+  dense_seed_pool: 100
+  dense_backfill_pool: 5000
+
+navirank:
+  seed_k: 50
+  budget: 100
+  expand_top_m: 1
+  final_listwise_k: 20
+  output_k: 100
+  max_document_characters: 16000
+
+llm:
+  base_url: http://127.0.0.1:8000/v1
+  api_key: EMPTY
+  model: Qwen/Qwen3-30B-A3B-Instruct-2507-FP8
+  pointwise_prompt: prompts/pointwise.txt
+  concurrency: 32
+  timeout_seconds: 600
+  retries: 3
+  listwise_window_size: 10
+  listwise_step: 5
+  listwise_max_tokens: 2048
